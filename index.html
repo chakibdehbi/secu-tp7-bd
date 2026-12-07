@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion Persons</title>
+    <!-- Feuille de style de l'application (voir énoncé TP slide 43) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!-- Tableau des personnes : colonnes N°, Nom, Prénom, Points (voir énoncé TP slide 43) -->
+    <table id="table_persons">
+        <thead>
+            <tr><th>N°</th><th>Nom</th><th>Prénom</th><th>Points</th></tr>
+        </thead>
+        <tbody id="tbody_persons"></tbody>
+    </table>
+
+    <!-- Pied : nombre de lignes et total des points (voir énoncé TP slide 43) -->
+    <div class="footer">
+        <span id="nb_lignes">0 ligne(s)</span>
+        <span id="total_points">Total point(s)= 0</span>
+    </div>
+
+    <!-- Boutons d'action, chacun mène à son formulaire (voir énoncé TP slides 43-44) -->
+    <div class="buttons">
+        <button id="btn_console" class="btn btn-console">Console Tableau</button>
+        <a id="btn_supprimer" class="btn btn-supprimer" href="formDelete.php">Supprimer</a>
+        <a id="btn_modifier" class="btn btn-modifier" href="formUpdate.php">Modifier</a>
+        <a id="btn_ajouter" class="btn btn-ajouter" href="formAdd.php">Ajouter</a>
+    </div>
+</div>
+
+<script>
+// Données courantes, gardées pour le bouton "Console Tableau"
+let persons = [];
+
+// Récupère les données JSON depuis dataJson.php (voir énoncé TP slide 44)
+fetch('dataJson.php')
+    .then(response => response.json())
+    .then(data => {
+        persons = data;
+        afficher(persons);
+    });
+
+// Remplit le tableau HTML, le nombre de lignes et le total des points (voir énoncé TP slide 43)
+function afficher(liste) {
+    const tbody = document.getElementById('tbody_persons');
+    tbody.innerHTML = '';
+    let total = 0;
+    liste.forEach(p => {
+        const tr = document.createElement('tr');
+        // textContent évite d'interpréter du HTML venant de la base
+        [p.id, p.nom, p.prenom, p.points].forEach((valeur, i) => {
+            const td = document.createElement('td');
+            td.textContent = valeur;
+            if (i === 3) td.className = 'num';
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+        total += p.points;
+    });
+    document.getElementById('nb_lignes').textContent = liste.length + ' ligne(s)';
+    document.getElementById('total_points').textContent = 'Total point(s)= ' + total;
+}
+
+// Bouton "Console Tableau" : affiche les données dans la console du navigateur (voir énoncé TP slide 43)
+document.getElementById('btn_console').addEventListener('click', () => {
+    console.table(persons);
+});
+</script>
+</body>
+</html>

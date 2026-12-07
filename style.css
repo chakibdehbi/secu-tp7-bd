@@ -1,0 +1,27 @@
+/* Style de la mini-application, d'après la maquette (énoncé TP slide 43) */
+body { font-family: Arial, sans-serif; background: #fff; margin: 0; padding: 30px; }
+
+/* Cadre général */
+.container { width: 740px; margin: 0 auto; border: 1px solid #ddd; padding-top: 50px; }
+
+/* Tableau : en-tête bleu, lignes séparées par un trait */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #007bb8; color: #fff; padding: 10px; text-align: center; }
+td { padding: 10px; border: 1px solid #e3e3e3; }
+td:first-child { text-align: center; width: 40px; }
+td.num { text-align: right; }
+
+/* Pied du tableau : nombre de lignes et total */
+.footer { display: flex; justify-content: space-between; background: #eee;
+          padding: 8px 10px; font-size: 12px; }
+
+/* Zone des boutons alignés à droite */
+.buttons { text-align: right; padding: 15px 10px; }
+.btn { display: inline-block; border: none; padding: 6px 10px; color: #fff;
+       font-weight: bold; font-size: 11px; text-decoration: none; cursor: pointer; }
+.btn-console   { background: #b8860b; }
+.btn-supprimer { background: #ff0000; }
+.btn-modifier  { background: #000; }
+.btn-ajouter   { background: #00b300; }
+
+
